@@ -1,0 +1,11 @@
+# CMA API Backend Dependencies
+# Real Estate Valuation System
+
+# OpenAI API
+openai>=1.0.0
+
+# Google Generative AI (Gemini)
+google-generativeai>=0.3.0
+
+# Optional: Environment variable management
+python-dotenv>=1.0.0
