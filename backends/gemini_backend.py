@@ -105,27 +105,11 @@ class GeminiCMABackend:
         if custom_instructions:
             user_prompt += f"\n\nAdditional Instructions:\n{custom_instructions}"
 
-        # Configure tools (web search grounding)
-        tools = None
-        if enable_web_search:
-            tools = [{"google_search_retrieval": {}}]
-
-        # Reinitialize model with tools if needed
-        if tools:
-            model_with_tools = genai.GenerativeModel(
-                model_name=self.model_name,
-                generation_config=genai.GenerationConfig(
-                    temperature=self.temperature,
-                    top_p=self.settings["top_p"],
-                    max_output_tokens=self.settings["max_output_tokens"],
-                ),
-                safety_settings=self.safety_settings,
-                system_instruction=GEMINI_CMA_SYSTEM_PROMPT,
-                tools=tools,
-            )
-            response = model_with_tools.generate_content(user_prompt)
-        else:
-            response = self.model.generate_content(user_prompt)
+        # Note: Google Search grounding requires specific API configuration
+        # For standard usage, we rely on the model's training data
+        # Enable grounding via Google AI Studio for real-time search capability
+        
+        response = self.model.generate_content(user_prompt)
 
         # Extract usage metadata
         usage = {}
@@ -168,27 +152,7 @@ class GeminiCMABackend:
         if custom_instructions:
             user_prompt += f"\n\nAdditional Instructions:\n{custom_instructions}"
 
-        # Configure tools (web search grounding)
-        tools = None
-        if enable_web_search:
-            tools = [{"google_search_retrieval": {}}]
-
-        # Use appropriate model
-        if tools:
-            model_with_tools = genai.GenerativeModel(
-                model_name=self.model_name,
-                generation_config=genai.GenerationConfig(
-                    temperature=self.temperature,
-                    top_p=self.settings["top_p"],
-                    max_output_tokens=self.settings["max_output_tokens"],
-                ),
-                safety_settings=self.safety_settings,
-                system_instruction=GEMINI_CMA_SYSTEM_PROMPT,
-                tools=tools,
-            )
-            response = model_with_tools.generate_content(user_prompt, stream=True)
-        else:
-            response = self.model.generate_content(user_prompt, stream=True)
+        response = self.model.generate_content(user_prompt, stream=True)
 
         for chunk in response:
             if chunk.text:

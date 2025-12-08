@@ -82,7 +82,7 @@ Provide:
 # ========================================
 
 GEMINI_API_SETTINGS = {
-    "model": "gemini-2.0-pro",  # Best accuracy
+    "model": "gemini-2.5-pro",  # Best accuracy
     "temperature": 0.0,
     "top_p": 1.0,
     "max_output_tokens": 32768,
@@ -98,9 +98,9 @@ GEMINI_SAFETY_SETTINGS = [
 
 # Model options
 GEMINI_MODEL_OPTIONS = [
-    "gemini-2.0-pro",           # Best accuracy (recommended)
+    "gemini-2.5-pro",           # Best accuracy (recommended)
+    "gemini-2.5-flash",         # Fast, excellent quality
+    "gemini-2.0-pro-exp",       # Experimental pro model
     "gemini-2.0-flash",         # Fast alternative
-    "gemini-1.5-pro",           # Solid but slower
-    "gemini-1.5-flash",         # Fast, good for simpler tasks
-    "gemini-2.0-flash-thinking-exp",  # Thinking model (experimental)
+    "gemini-2.0-flash-lite",    # Lightweight, very fast
 ]
