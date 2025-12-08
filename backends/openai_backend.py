@@ -93,9 +93,10 @@ class OpenAICMABackend:
             "store": self.settings["store"],
         }
 
-        # Add web search tool if enabled
-        if enable_web_search:
-            request_params["tools"] = [{"type": "web_search_preview"}]
+        # Note: Web search requires OpenAI Responses API or Assistants API
+        # For standard chat completions, we rely on the model's training data
+        # If you need real-time web search, consider using the Assistants API
+        # or a third-party search tool integration
 
         # Make API call
         response = self.client.chat.completions.create(**request_params)
@@ -149,9 +150,6 @@ class OpenAICMABackend:
             "max_tokens": self.settings["max_tokens"],
             "stream": True,
         }
-
-        if enable_web_search:
-            request_params["tools"] = [{"type": "web_search_preview"}]
 
         stream = self.client.chat.completions.create(**request_params)
 
