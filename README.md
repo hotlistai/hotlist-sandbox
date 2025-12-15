@@ -72,6 +72,48 @@ After adding the configuration, restart Claude Desktop for the changes to take e
 - `.env.example` - Environment variable template
 - `.gitignore` - Ensures sensitive data isn't committed
 
+## Downloading Backups
+
+**Important:** The Hostinger API currently doesn't support downloading website/hosting backups programmatically. However, this repository includes tools to help you download backups:
+
+### Available Methods:
+
+1. **hPanel Web Interface** (Recommended)
+   - Log in to [hPanel](https://hpanel.hostinger.com/)
+   - Go to Websites → Dashboard → Backups
+   - Download your backups directly
+
+2. **Automated SFTP Download** (For automation)
+   - Use the included `download-backup.py` Python script
+   - Or use the `download-backup-sftp.sh` Bash script
+   - Both scripts connect via SFTP and download backups
+
+### Quick Start - Download Latest Backup:
+
+**Using Python Script (Recommended):**
+```bash
+# Install required library
+pip install paramiko
+
+# Configure your credentials in the script or use environment variables
+export SFTP_HOST="your-domain.com"
+export SFTP_USER="your-username"
+
+# Run the script
+python3 download-backup.py
+```
+
+**Using Bash Script:**
+```bash
+# Edit the script with your credentials
+nano download-backup-sftp.sh
+
+# Run the script
+./download-backup-sftp.sh
+```
+
+For detailed instructions, see [BACKUP_DOWNLOAD_GUIDE.md](BACKUP_DOWNLOAD_GUIDE.md)
+
 ## Usage
 
 Once configured, you can ask Claude to:
